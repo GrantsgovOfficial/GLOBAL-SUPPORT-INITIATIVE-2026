@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Global Support Initiative 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1f3d;
+      --gold: #b8922a;
+      --gold-light: #d4aa4a;
+      --cream: #faf8f3;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184,146,42,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(15,31,61,0.9) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,146,42,0.2);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner image */
+    .banner {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Content below image */
+    .content {
+      background: var(--navy);
+      border-top: 3px solid var(--gold);
+      padding: 36px 44px 44px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(184,146,42,0.15);
+      border: 1px solid rgba(184,146,42,0.35);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3.5vw, 28px);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .content p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184,146,42,0.4), transparent);
+      margin: 0 auto 32px;
+      max-width: 300px;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, #8a6a1a 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 16px 40px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 8px 28px rgba(184,146,42,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(184,146,42,0.5);
+    }
+
+    .cta-btn:hover::before { opacity: 1; }
+
+    .cta-btn:active { transform: translateY(0); }
+
+    .cta-btn svg {
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+
+    .cta-btn:hover svg { transform: translateX(3px); }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .footer-note svg { opacity: 0.5; }
+
+    @media (max-width: 520px) {
+      .content { padding: 28px 22px 36px; }
+      .cta-btn { padding: 14px 28px; font-size: 14px; }
+    }
+  
+    .banner-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      max-height: 280px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      height: 280px;
+      filter: brightness(0.55) saturate(1.2);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(10,20,50,0.3) 0%, rgba(10,20,50,0.5) 100%);
+    }
+
+    .globe-icon {
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px rgba(184,146,42,0.6));
+    }
+
+    .banner-lines {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .banner-lines span {
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b8922a);
+    }
+
+    .banner-lines span:last-child {
+      background: linear-gradient(90deg, #b8922a, transparent);
+    }
+
+    .banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 4vw, 30px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+      line-height: 1.2;
+    }
+
+    .banner-title em {
+      font-style: normal;
+      color: #d4aa4a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Banner Image -->
+    <div class="banner-wrap">
+      <img
+        src="https://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg"
+        alt="Global Support Initiative 2026"
+        class="banner"
+      />
+      <div class="banner-overlay">
+        <div class="globe-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="22" stroke="#b8922a" stroke-width="2"/>
+            <ellipse cx="32" cy="32" rx="10" ry="22" stroke="#b8922a" stroke-width="2"/>
+            <line x1="10" y1="32" x2="54" y2="32" stroke="#b8922a" stroke-width="2"/>
+            <line x1="14" y1="20" x2="50" y2="20" stroke="#b8922a" stroke-width="1.2"/>
+            <line x1="14" y1="44" x2="50" y2="44" stroke="#b8922a" stroke-width="1.2"/>
+            <ellipse cx="32" cy="32" rx="28" ry="8" stroke="#d4aa4a" stroke-width="1.5" stroke-dasharray="3 2" transform="rotate(-20 32 32)"/>
+          </svg>
+        </div>
+        <div class="banner-lines">
+          <span></span><span></span>
+        </div>
+        <h1 class="banner-title">GLOBAL SUPPORT INITIATIVE <em>2026</em></h1>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="badge">Official Application · 2026</div>
+      <h2>Apply for Financial Support Today</h2>
+
+      <div class="divider"></div>
+
+      <p>
+        The Global Support Initiative 2026 Program provides structured financial assistance to individuals and small businesses. Applications are reviewed based on eligibility, funding availability, and repayment commitment.
+      </p>
+
+      <a href="form.html" target="_blank" class="cta-btn">
+        Start Your Application
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <div class="footer-note">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4.5 6.5L6 8l3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Opens securely in a new tab &nbsp;·&nbsp; Global Support Initiative &copy; 2026
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
